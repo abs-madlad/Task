@@ -1,0 +1,2 @@
+curl -s "https://www.amfiindia.com/spages/NAVAll.txt" | awk -F';' 'BEGIN {print "Scheme Name\tNet Asset Value"} NF == 6 && $1 ~ /^[0-9]+$/ {print $4 "\t" $5}' > nav_data.tsv
+//No the data doesn't needs to be in JSON, we can extract the values in this csv variant format as well, although json is more readable so that works as well, but it is not a necessity.
