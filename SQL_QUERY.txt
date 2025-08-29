@@ -1,0 +1,30 @@
+1.How many types of tigers can be found in the taxonomy table of the dataset? What is the "ncbi_id" of the Sumatran Tiger? (hint: use the biological name of the tiger)
+-> 8 tigers
+-> ncbi_id= 9695
+
+2.Find all the columns that can be used to connect the tables in the given database.
+-> clan_acc, rfam_acc, ncbi_id, rfamseq_acc.
+
+3.Which type of rice has the longest DNA sequence? (hint: use the rfamseq and the taxonomy tables)
+->Oryza granulata
+
+4.We want to paginate a list of the family names and their longest DNA sequence lengths (in descending order of length) where only families that have DNA sequence lengths greater than 1,000,000 are included. Give a query that will return the 9th page when there are 15 results per page. (hint: we need the family accession ID, family name and the maximum length in the results)
+->
+SELECT 
+    f.rfam_acc AS "family accession ID", 
+    f.description AS "family name",  -- Assuming 'description' is the family name; adjust to 'id' or actual column if needed
+    MAX(rf.length) AS "maximum length"
+FROM 
+    family f
+JOIN 
+    full_region fr ON f.rfam_acc = fr.rfam_acc
+JOIN 
+    rfamseq rf ON fr.rfamseq_acc = rf.rfamseq_acc
+GROUP BY 
+    f.rfam_acc, f.description
+HAVING 
+    MAX(rf.length) > 1000000
+ORDER BY 
+    "maximum length" DESC
+LIMIT 15 
+OFFSET 120;
